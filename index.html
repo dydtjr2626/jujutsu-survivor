@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>주술 서바이벌 - 최강의 주술사</title>
+<script>
+(function(){
+  function show(msg){
+    if (document.getElementById('jjk-err')) return;
+    var d = document.createElement('div'); d.id = 'jjk-err';
+    d.style.cssText = 'position:fixed;left:0;top:0;right:0;z-index:99;background:#3a0a0a;color:#ffdede;font:14px monospace;padding:12px;white-space:pre-wrap;border-bottom:3px solid #f66';
+    d.textContent = '오류가 발생했습니다:\n' + msg + '\n\n계속 안 열리면 아래 버튼으로 저장 데이터를 초기화해 보세요. (진행 기록이 지워집니다)';
+    var b = document.createElement('button'); b.textContent = '저장 초기화 후 새로고침';
+    b.style.cssText = 'display:block;margin-top:8px;padding:6px 12px;font:14px monospace;cursor:pointer';
+    b.onclick = function(){ try { localStorage.removeItem('jjk_survivor_save_v2'); } catch(e){} location.reload(); };
+    d.appendChild(b); (document.body || document.documentElement).appendChild(d);
+  }
+  window.addEventListener('error', function(e){ show((e.message || '알 수 없는 오류') + '  (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')'); });
+})();
+</script>
+<style>
+  html,body{margin:0;height:100%;background:#07070d;overflow:hidden}
+  canvas{display:block;image-rendering:pixelated}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/chibi.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/ultimate.js"></script>
+<script src="js/gear-pet.js"></script>
+<script src="js/gear-options.js"></script>
+<script src="js/presentation.js"></script>
+<script src="js/signature.js"></script>
+<script src="js/devmode.js"></script>
+<script src="js/sukuna.js"></script>
+<script src="js/savemenu.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/boss-motion.js"></script>
+<script src="js/boss-sheets.js"></script>
+<script src="js/fx-sheets.js"></script>
+<script src="js/mahoraga.js"></script>
+<script src="js/shikigami.js"></script>
+</body>
+</html>
